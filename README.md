@@ -270,3 +270,7 @@ free (MIT). Open an issue describing your fleet and I will tell you which two pl
 ## License
 
 MIT — see [LICENSE](LICENSE). Changes by release are in [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+Part of [my always-on agent stack](https://github.com/Amz34) · [Awesome Agent Infrastructure](https://github.com/Amz34/awesome-agent-infrastructure) (135 live-checked building blocks).
