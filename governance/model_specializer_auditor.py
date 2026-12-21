@@ -29,7 +29,7 @@ import os
 import re
 from collections import Counter
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -446,8 +446,10 @@ def route_strategy(
             return {
                 "strategy": "keep_baseline",
                 "reasons": [
-                    f"Candidate did not beat baseline cleanly "
-                    f"(heldout {held_b}->{held_a}, overall {over_b}->{over_a}, fp {fp_b}->{fp_a})."
+                    (
+                        f"Candidate did not beat baseline cleanly "
+                        f"(heldout {held_b}->{held_a}, overall {over_b}->{over_a}, fp {fp_b}->{fp_a})."
+                    ),
                 ],
             }
 
@@ -461,8 +463,10 @@ def route_strategy(
         return {
             "strategy": "apo_prompt_opt",
             "reasons": [
-                f"n_train={n_train}, task_type='{task_type}': automated instruction optimization "
-                "avoids SFT style overfitting and low-data memorization."
+                (
+                    f"n_train={n_train}, task_type='{task_type}': automated instruction optimization "
+                    "avoids SFT style overfitting and low-data memorization."
+                ),
             ],
         }
 
@@ -492,7 +496,7 @@ def _append_ledger(mode: str, passed: bool, detail: str) -> None:
         p = Path(ledger)
         p.parent.mkdir(parents=True, exist_ok=True)
         entry = {
-            "ts": datetime.now(timezone.utc).isoformat(),
+            "ts": datetime.now(UTC).isoformat(),
             "tool": "model_specializer_auditor",
             "mode": mode,
             "pass": passed,
